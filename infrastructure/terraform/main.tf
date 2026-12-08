@@ -5,7 +5,8 @@ data "aws_caller_identity" "current" {}
 
 # Bounding logs_retention_time to 7 days fulfills the MVP log retention requirement (Issue #11)
 module "aws_infra_pipeline" {
-  source = "git::https://github.com/Nets-Platform-Enablement/tf-module-aws-infra-pipeline.git?ref=c97f3f5d455ebd30edea9c37116f5c1f370e5f2c"
+  source                     = "git::https://github.com/Nets-Platform-Enablement/tf-module-aws-infra-pipeline.git?ref=v2.4.0"
+  require_terraform_lockfile = true
 
   environment           = "dev"
   branch_name           = "main"
